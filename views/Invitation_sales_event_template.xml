@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="email_Invitation_sales_event_template" model="mail.template">
+        <field name="name">Dealer Invitation Sales Event</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.email or ''  }}</field>
+        <field name="subject">Seasonal Sales Event at [Dealership]</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    Dear
+                    <t t-out="object.partner_id.name or ''"></t>
+                    <br/>
+                    <br/>
+                    We are excited to invite you to our upcoming sales event on [Date]. You
+                    <br/>
+                    can be sure that we will have fantastic deals for you on some of our top
+                    <br/>
+                    offerings.
+                    <br/>
+                    Mark your calendar and we hope to see you there!
+                    <br/>
+                    <br/>
+                    All the best,
+                    <t t-if="not is_html_empty(user.signature)">
+                        <br/>
+                        <br/>
+                        <t t-out="user.signature or ''">--<br/>Mitchell Admin
+                        </t>
+                    </t>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

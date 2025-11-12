@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="email_template_trailer_announcement" model="mail.template">
+        <field name="name">New Vehicle/Trailer Announcement</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.email or ''  }}</field>
+        <field name="subject">Introducing the New [Tractor Model] at [Dealership]</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    Dear
+                    <t t-out="object.partner_id.name or ''"></t>
+                    <br/>
+                    <br/>
+                    We are excited to announce the arrival of the new [Tractor
+                    <br/>
+                    Model] at our lot. This upgraded machine offers [briefly
+                    <br/>
+                    describe features like more HP or fuel efficiency].
+                    <br/>
+                    We invite you to see its power firsthand and schedule a
+                    <br/>
+                    demo. Please let us know when you are available.
+                    <br/>
+                    <br/>
+                    Do not hesitate to contact us if you have any questions.
+                    <br/>
+                    <br/>
+                    All the best,
+                    <t t-if="not is_html_empty(user.signature)">
+                        <br/>
+                        <br/>
+                        <t t-out="user.signature or ''">--<br/>Mitchell Admin
+                        </t>
+                    </t>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

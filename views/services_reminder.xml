@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="email_services_reminder_template" model="mail.template">
+        <field name="name">Dealer Services Reminder</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.email or ''  }}</field>
+        <field name="subject">Your Car Service Reminder</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    Dear
+                    <t t-out="object.partner_id.name or ''"></t>
+                    <br/>
+                    <br/>
+                    This is a friendly reminder that your [vehicle] is due for service. Regular
+                    <br/>
+                    service is essential to keep your car running smoothly.
+                    <br/>
+                    <br/>
+                    Book an appointment at your earliest convenience to ensure your
+                    <br/>
+                    vehicle stays in top shape.
+                    <br/>
+                    <br/>
+                    All the best,
+                    <t t-if="not is_html_empty(user.signature)">
+                        <br/>
+                        <br/>
+                        <t t-out="user.signature or ''">--<br/>Mitchell Admin
+                        </t>
+                    </t>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

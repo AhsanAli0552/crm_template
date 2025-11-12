@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="email_follow_up_visiting_template" model="mail.template">
+        <field name="name">Dealer visiting</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted or object.company_id.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.email or ''  }}</field>
+        <field name="subject">Thank You for Visiting [Dealership]</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    Dear
+                    <t t-out="object.partner_id.name or ''"></t>
+                    <br/>
+                    <br/>
+                    I hope you found the information we discussed to be helpful, and we
+                    <br/>
+                    really hope that I can get you the [tractor/trailer/lawn mower/etc.]
+                    <br/>
+                    that you need..
+                    <br/>
+                    If you have any questions, or would like to schedule a test drive [state if
+                    <br/>
+                    they looked at a tractor or lawn mower. Otherwise, change
+                    <br/>
+                    <br/>
+                    “schedule a test drive” to “meet again”], feel free to reach out to me.
+                    <br/>
+                    <br/>
+                    I would love to help you.
+                    <br/>
+                    <br/>
+                    All the best,
+                    <t t-if="not is_html_empty(user.signature)">
+                        <br/>
+                        <br/>
+                        <t t-out="user.signature or ''">--<br/>Mitchell Admin
+                        </t>
+                    </t>
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>
